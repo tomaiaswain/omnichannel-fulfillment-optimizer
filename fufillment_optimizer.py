@@ -12,11 +12,11 @@ fulfillment_network = {
 }
 
 def calculate_distance(loc1, loc2):
-    """Calculates rough Euclidean distance between two geographic coordinates."""
+    """ Calculates rough Euclidean distance between two geographic coordinates."""
     return math.sqrt((loc1[0] - loc2[0])**2 + (loc1[1] - loc2[1])**2)
 
 def optimize_routing(customer_order, customer_location):
-    print(f"⚙️  [LOGISTICS ENGINE] Processing Order: {customer_order['sku']} | Qty: {customer_order['qty']}")
+    print(f"  [LOGISTICS ENGINE] Processing Order: {customer_order['sku']} | Qty: {customer_order['qty']}")
     
     best_node = None
     lowest_cost = float('inf')
@@ -45,13 +45,13 @@ def optimize_routing(customer_order, customer_location):
     print("             ROUTING OPTIMIZATION DASHBOARD              ")
     print("=========================================================")
     if not best_node:
-        print("❌ ERROR: Insufficient inventory across all nodes.")
+        print("ERROR: Insufficient inventory across all nodes.")
     else:
         for opt in routing_options:
             print(f"   -> {opt[0]}: Total Margin Cost = ${opt[1]:.2f}")
         print("---------------------------------------------------------")
-        print(f"✅ OPTIMIZED ROUTE: Funneling order to {best_node}")
-        print(f"💰 Preserved Margin. Lowest Operational Cost: ${lowest_cost:.2f}")
+        print(f" OPTIMIZED ROUTE: Funneling order to {best_node}")
+        print(f" Preserved Margin. Lowest Operational Cost: ${lowest_cost:.2f}")
     print("=========================================================\n")
 
 if __name__ == "__main__":
